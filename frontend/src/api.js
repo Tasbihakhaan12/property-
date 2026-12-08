@@ -1,7 +1,14 @@
-export const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const rawApi = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const configuredApi = rawApi && !rawApi.endsWith('/api') ? `${rawApi}/api` : rawApi;
+export const API = configuredApi || (import.meta.env.DEV ? 'http://localhost:5000/api' : '');
 const API_ORIGIN = API.replace(/\/api\/?$/, '');
 
+function requireApiUrl() {
+  if (!API) throw new Error('Backend is not configured. Set VITE_API_URL to your deployed backend URL.');
+}
+
 export async function api(path, { method = 'GET', body } = {}) {
+  requireApiUrl();
   const token = localStorage.getItem('token');
   let res;
   try {
@@ -31,6 +38,7 @@ export const money = (n) => `Rs. ${Number(n || 0).toLocaleString('en-PK')}`;
 export const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export async function uploadImage(file) {
+  requireApiUrl();
   if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error('Only JPG, PNG, WEBP or GIF images are allowed');
   if (file.size > 4 * 1024 * 1024) throw new Error('Image must be 4MB or smaller');
   const token = localStorage.getItem('token');

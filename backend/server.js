@@ -9,15 +9,22 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/', (req, res) => res.json({ message: 'Property Rental API is running' }));
-app.get('/api', (req, res) => res.json({ message: 'Property Rental API is running' }));
 
 app.use(async (req, res, next) => {
   try { await connectDB(); next(); }
   catch (e) {
     console.error('DB error:', e.message);
-    res.status(500).json({ message: 'Database connection failed. Check MONGO_URI and Atlas Network Access (allow 0.0.0.0/0).' });
+    const safeConfigErr = /ADMIN_EMAIL|ADMIN_PASSWORD|MONGO_URI/i.test(e.message);
+    res.status(500).json({
+      message: safeConfigErr
+        ? e.message
+        : 'Database connection failed. Check MONGO_URI and Atlas Network Access (allow 0.0.0.0/0).',
+    });
   }
 });
+
+app.get('/api', (req, res) => res.json({ status: 'ok', database: 'connected' }));
+app.get('/api/health', (req, res) => res.json({ status: 'ok', database: 'connected' }));
 
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));

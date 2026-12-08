@@ -5,7 +5,10 @@ module.exports = async function connectDB() {
   if (cached.conn) return cached.conn;
   if (!process.env.MONGO_URI) throw new Error('MONGO_URI missing in .env');
   if (!cached.promise) {
-    cached.promise = mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 15000 })
+    cached.promise = mongoose.connect(process.env.MONGO_URI, {
+      serverSelectionTimeoutMS: 15000,
+      authSource: 'admin',
+    })
       .then(async (m) => { await require('../utils/seedData').ensureData(false); return m; });
   }
   try { cached.conn = await cached.promise; }
