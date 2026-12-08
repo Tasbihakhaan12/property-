@@ -13,7 +13,7 @@ function Shell({ title, sub, children }) {
     <div className="mx-auto grid max-w-5xl items-stretch gap-0 px-4 py-10 md:grid-cols-2">
       <div className="relative hidden overflow-hidden rounded-l-3xl md:block">
         <img src="/images/hero.png" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/90 to-indigo-700/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-indigo-950/45 to-slate-950/30" />
         <div className="relative flex h-full flex-col justify-end p-8 text-white">
           <img src="/images/logo.png" alt="" className="mb-4 h-14 w-14" />
           <h2 className="text-3xl font-extrabold">Find your perfect rental</h2>

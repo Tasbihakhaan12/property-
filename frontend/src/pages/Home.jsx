@@ -27,7 +27,7 @@ export default function Home() {
     <div>
       <section className="relative overflow-hidden">
         <img src="/images/hero.png" alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-900/80 to-indigo-700/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-indigo-950/45 to-slate-950/65" />
         <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-16 text-center text-white sm:pt-24">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">Find a home you'll <span className="text-amber-300">love</span></h1>
           <p className="mx-auto mt-4 max-w-xl text-indigo-100">Browse verified rental properties across Pakistan. Send inquiries and book visits in a few clicks.</p>
